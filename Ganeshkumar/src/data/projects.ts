@@ -86,4 +86,44 @@ export const projects: Project[] = [
         "Client requests pass through an API gateway to independent policy, renewal, and claims services, which share a common data layer.",
     },
   },
+
+  // Additional projects can be added here following the same structure
+    {
+    id: "pa-ai-agent",
+    slug: "pa-ai-agent",
+    title: "PA AI Agent",
+    subtitle: "Personal Assistant for Job Search and Interview Prep",
+    links: { live: "https://pa.gkbuilds.in/login" },
+    summary:
+      "A personal AI assistant that finds relevant jobs, organizes interview schedules, and sends Telegram reminders.",
+    description:
+      "A private web app that searches company career pages based on saved preferences, tracks job applications, and manages interviews and reminders. The AI assistant answers questions about upcoming interviews and saved jobs, and drafts calendar reminders for review.",
+    category: "AI / Productivity / Agents",
+    techStack: [
+      "Java 17 / Spring Boot",
+      "React / TypeScript",
+      "PostgreSQL / Flyway",
+      "OpenAI Responses API",
+      "MCP",
+      "Telegram Bot API",
+      "Docker Compose",
+    ],
+    status: "in-progress",
+    featured: true,
+    problem:
+      "Job searches, interview dates, and preparation reminders are easy to lose track of when spread across career sites, chats, and calendars.",
+    solution:
+      "A single dashboard brings job matches and interviews together, with scheduled Telegram reminders and an AI assistant that drafts calendar entries for confirmation.",
+    architecture: {
+      layers: [
+        { id: "client", nodes: ["React Dashboard"] },
+        { id: "api", nodes: ["Spring Boot API"] },
+        { id: "features", nodes: ["Job Search", "Calendar", "AI Assistant"] },
+        { id: "integrations", nodes: ["OpenAI Responses API", "Read-only MCP", "Telegram Bot API"] },
+        { id: "data", nodes: ["PostgreSQL"] },
+      ],
+      summary:
+        "React calls Spring Boot to manage jobs and calendar events stored in PostgreSQL. OpenAI supports web search and natural-language requests, read-only MCP tools expose upcoming events and saved jobs, and the backend scheduler sends Telegram reminders independently of the AI.",
+    },
+  },
 ];
