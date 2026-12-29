@@ -8,7 +8,7 @@ export const projects: Project[] = [
     id: "insurance-ai-agent",
     slug: "insurance-ai-agent",
     title: "InsuranceAI Agent",
-    links: { live: "https://insurance.gkbuilds.in/" },
+    links: { live: "https://insurance-ai-assistant-nu.vercel.app/" },
     summary:
       "An AI-powered insurance application that connects natural-language questions with structured policy data.",
     description:
@@ -126,4 +126,67 @@ export const projects: Project[] = [
         "React calls Spring Boot to manage jobs and calendar events stored in PostgreSQL. OpenAI supports web search and natural-language requests, read-only MCP tools expose upcoming events and saved jobs, and the backend scheduler sends Telegram reminders independently of the AI.",
     },
   },
+  {
+  id: "shg-management-system",
+  slug: "shg-management-system",
+  title: "SHG Management System",
+  subtitle: "Self-Help Group Management & Bank Loan Monitoring",
+  links: { live: "https://gkbuilds.in/work" },
+  summary:
+    "A centralized financial management platform for managing Self-Help Groups, bank loans, repayments, approvals, and overdue installments.",
+  description:
+    "A bilingual web application that streamlines SHG registration, member management, bank loan monitoring, and repayment processing. The platform provides dynamic role-based access control, multi-stage payment approvals, financial reporting, and audit trails.",
+  category: "FinTech / Financial Management / Full Stack",
+  techStack: [
+    "Java 17 / Spring Boot",
+    "Angular 21 / TypeScript",
+    "Spring Security",
+    "Spring Data JPA / Hibernate",
+    "PostgreSQL / Flyway",
+    "Docker Compose / Nginx",
+    "GitHub Actions",
+  ],
+  status: "in-progress",
+  featured: true,
+  problem:
+    "Managing SHG members, bank loans, repayment schedules, and financial records manually creates difficulties in tracking overdue payments, verifying transactions, and maintaining transparency.",
+  solution:
+    "A centralized platform with role-based dashboards, automated repayment tracking, multi-stage verification and approval workflows, financial reporting, and bilingual support in Tamil and English.",
+  architecture: {
+    layers: [
+      {
+        id: "client",
+        nodes: ["Angular Dashboard", "Tamil / English i18n"],
+      },
+      {
+        id: "api",
+        nodes: ["Spring Boot REST APIs", "Spring Security"],
+      },
+      {
+        id: "features",
+        nodes: [
+          "SHG Management",
+          "Loan Management",
+          "Repayment Tracking",
+          "Approval Workflows",
+        ],
+      },
+      {
+        id: "services",
+        nodes: [
+          "Dynamic RBAC",
+          "Notifications",
+          "Financial Reporting",
+          "Audit Logging",
+        ],
+      },
+      {
+        id: "data",
+        nodes: ["PostgreSQL", "Flyway"],
+      },
+    ],
+    summary:
+      "The system follows a modular monolithic architecture, with Angular consuming Spring Boot REST APIs secured through dynamic RBAC and group-level data isolation. PostgreSQL maintains financial records, while database transactions, idempotency controls, and multi-stage approval workflows are designed to ensure financial data integrity and traceability.",
+  },
+},
 ];
