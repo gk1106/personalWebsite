@@ -80,7 +80,7 @@ export function Hero() {
                 aria-label="Resume coming soon"
                 title="Resume coming soon"
               >
-                Resume coming soon
+                Download resume
               </Button>
             )}
           </motion.div>
